@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بوت طلبات خمسات — المُرسِل</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#faf6f0;color:#3a2430;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0}
+.card{background:#fff;border:1px solid #ead9de;border-radius:16px;padding:32px;max-width:480px;margin:16px;box-shadow:0 8px 30px rgba(90,30,50,.08)}
+h1{color:#7a1f3d;font-size:22px;margin:0 0 12px}
+code{background:#f6e8ec;padding:2px 8px;border-radius:6px;direction:ltr;display:inline-block}
+p{line-height:1.9}
+#status{font-weight:bold}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>🤖 بوت طلبات خمسات</h1>
+<p>ده المُرسِل الخاص بالبوت: بيستقبل طلبات الخدمات غير الموجودة من خمسات وينشرها في قناة تيليجرام <code>@khamsaaty</code>.</p>
+<p>الحالة: <span id="status">جاري التحقق…</span></p>
+<p>للتفعيل: من إعدادات المشروع على Vercel ← Environment Variables، ضيفي <code>TELEGRAM_BOT_TOKEN</code> و <code>SEND_SECRET</code> وبعدين اعملي Redeploy.</p>
+</div>
+<script>
+fetch('/api/send').then(r=>r.json()).then(d=>{
+  document.getElementById('status').textContent = d.configured ? 'مُفعَّل ✅' : 'لسه محتاج إعداد ⚠️';
+}).catch(()=>{document.getElementById('status').textContent='غير متاح';});
+</script>
+</body>
+</html>
